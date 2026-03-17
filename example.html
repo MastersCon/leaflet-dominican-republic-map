@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>República Dominicana - Exclusivo Map Mask</title>
+    
+    <!-- CSS de Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <style>
+        :root {
+            --bg-color: #0A0A1F;
+            --text-color: white;
+            --panel-bg: rgba(10, 10, 31, 0.9);
+        }
+
+        body.light-mode {
+            --bg-color: #f0f2f5;
+            --text-color: #333;
+            --panel-bg: rgba(255, 255, 255, 0.9);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: var(--text-color);
+            transition: background-color 0.3s ease;
+        }
+
+        .map-wrapper {
+            position: relative;
+            width: 90%;
+            max-width: 1200px;
+            height: 700px;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(128, 128, 128, 0.2);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        #map {
+            width: 100%;
+            height: 100%;
+            background: var(--bg-color);
+            transition: background-color 0.3s ease;
+        }
+
+        /* Controles Flotantes */
+        .controls-panel {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--panel-bg);
+            padding: 15px;
+            border-radius: 8px; /* Menos redondeado */
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .controls-panel h3 {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+            color: var(--text-color);
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+        }
+
+        button {
+            background: #6c757d; /* Gris normal */
+            color: white;
+            border: 1px solid transparent;
+            padding: 8px 12px;
+            border-radius: 4px; /* Bordes normales */
+            cursor: pointer;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            transition: background 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        button:hover {
+            background: #5a6268;
+        }
+
+        button.active {
+            background: #0d6efd; /* Azul normal (Bootstrap primary) */
+        }
+        
+        button.active:hover {
+            background: #0b5ed7;
+        }
+
+        .badge {
+            background: rgba(0,0,0,0.2);
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-size: 11px;
+            margin-left: 10px;
+            font-weight: bold;
+        }
+
+        #btnExport {
+            background: #198754; /* Verde normal (Bootstrap success) */
+            margin-top: 5px;
+        }
+
+        #btnExport:hover {
+            background: #157347;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="map-wrapper">
+        <div class="controls-panel">
+            <h3>Controles del Mapa</h3>
+            <button id="btnMask" class="active">
+                <span>Máscara (Solo RD)</span>
+                <span class="badge" id="badgeMask">ON</span>
+            </button>
+            <button id="btnTheme" class="active">
+                <span>Modo Oscuro</span>
+                <span class="badge" id="badgeTheme">ON</span>
+            </button>
+            <button id="btnLabels" class="active">
+                <span>Mostrar Nombres</span>
+                <span class="badge" id="badgeLabels">ON</span>
+            </button>
+            
+            <button id="btnExport">
+                <span id="exportText">Copiar Código HTML</span>
+                <span class="badge">📋</span>
+            </button>
+        </div>
+
+        <div class="map-container">
+            <div id="map"></div>
+        </div>
+    </div>
+
+    <!-- JS de Leaflet -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- JS Custom Logic -->
+    <script src="example.js"></script>
+
+</body>
+</html>
